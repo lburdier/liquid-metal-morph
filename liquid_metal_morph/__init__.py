@@ -10,8 +10,8 @@ from . import core, studio
 bl_info = {
     "name": "Liquid Metal Morph",
     "author": "Lucas Burdier",
-    "version": (1, 0, 0),
-    "blender": (5, 0, 0),
+    "version": (1, 1, 0),
+    "blender": (4, 3, 0),
     "location": "View3D > Sidebar > Liquid",
     "description": "Chrome droplets gather into a blob and pour into any curve, text or mesh. Geometry Nodes, no simulation",
     "category": "Object",

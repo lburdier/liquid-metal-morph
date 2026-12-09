@@ -36,7 +36,7 @@ VECTORS = ("p0", "p1", "p2")   # the Bezier arc of a droplet: start, control poi
 
 # ------------------------------------------------------------------ small compatibility helpers
 def set_input(mod, identifier, value):
-    """Set a Geometry Nodes modifier input (Blender 5.3 exposes them in mod.properties.inputs, older ones as ID props)."""
+    """Set a Geometry Nodes modifier input (Blender 5.3 exposes them in mod.properties.inputs, older ones as custom properties)."""
     inputs = getattr(getattr(mod, "properties", None), "inputs", None)
     if inputs is not None and hasattr(inputs, identifier):
         getattr(inputs, identifier).value = value
@@ -64,10 +64,16 @@ def fcurves_of(obj):
 
 
 def key(obj, path, values, interpolation='BEZIER', index=-1):
-    base, prop = path.rsplit(".", 1) if "." in path else ("", path)
+    custom = path.endswith('"]')                                             # a custom property: owner["name"], not owner.name
+    if custom:
+        base, prop = path[:-2].rsplit('["', 1)
+    else:
+        base, prop = path.rsplit(".", 1) if "." in path else ("", path)
     owner = obj.path_resolve(base) if base else obj
     for frame, value in values:
-        if index >= 0:
+        if custom:
+            owner[prop] = value
+        elif index >= 0:
             getattr(owner, prop)[index] = value
         else:
             setattr(owner, prop, value)
@@ -319,6 +325,11 @@ def metal_material():
 
 
 # ------------------------------------------------------------------ the Geometry Nodes group
+def factor(node):
+    """The grey output of a noise texture: named Fac up to Blender 4.x, Factor since 5.0."""
+    return node.outputs["Factor" if "Factor" in node.outputs else "Fac"]
+
+
 def liquid_group():
     g = bpy.data.node_groups.get(GROUP_NAME)
     if g and g.get("lmm_version") == GROUP_VERSION:
@@ -460,7 +471,7 @@ def liquid_group():
                            V('SCALE', attr("p1", 'FLOAT_VECTOR'), scale=M('MULTIPLY', M('MULTIPLY', e, one_e), 2.0))),
                V('SCALE', attr("p2", 'FLOAT_VECTOR'), scale=M('MULTIPLY', e, e)))                      # p2 is zero, except for sparks
     wobble = noise(None, 2.0, M('MULTIPLY', time, 0.09))
-    r_drop = M('MULTIPLY', M('MULTIPLY', attr("radius"), M('ADD', 0.93, M('MULTIPLY', 0.14, wobble.outputs["Factor"]))),
+    r_drop = M('MULTIPLY', M('MULTIPLY', attr("radius"), M('ADD', 0.93, M('MULTIPLY', 0.14, factor(wobble)))),
                ramp(age, 0.0, 6.0, 1.0, 0.0))
     drop_visible = M('MULTIPLY', M('GREATER_THAN', tau, 0.0), M('LESS_THAN', age, 6.0))
     r_tiny = M('MULTIPLY', M('MULTIPLY', attr("radius"), ramp(tau, 0.0, 0.12)), ramp(age, 0.0, 2.5, 1.0, 0.0))   # born growing, gone on arrival
@@ -508,7 +519,7 @@ def liquid_group():
     LK(local, sx.inputs[0])
     turbulence = noise(local, 0.6, M('MULTIPLY', tick, 0.012), detail=2.0)
     phase = M('ADD', M('ADD', M('MULTIPLY', sx.outputs["X"], M('MULTIPLY', IN("frequency"), 2 * math.pi)),
-                       M('MULTIPLY', turbulence.outputs["Factor"], 2.6)),
+                       M('MULTIPLY', factor(turbulence), 2.6)),
               M('MULTIPLY', tick, 0.085))                                    # they travel even when nothing else moves
     height = M('MULTIPLY', M('MULTIPLY', M('SINE', phase), IN("waves")), ramp(V('LENGTH', rel), IN("waves_near"), IN("waves_far")))
     waves = N.new("GeometryNodeSetPosition")

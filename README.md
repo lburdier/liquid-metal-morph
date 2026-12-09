@@ -8,11 +8,13 @@ I made it for the animation of my own logo, then turned the setup into an add-on
 
 ## Install
 
-You need Blender 5.0 or newer. I developed and tested it on Blender 5.3 only; older 5.x versions should work but I have not checked them.
+You need Blender 4.3 or newer. I developed it on Blender 5.3 and the test suite passes on Blender 4.3, 5.0, 5.2 and 5.3. Blender 4.2 and older are not supported.
 
-1. Download `liquid_metal_morph-1.0.0.zip` from the [latest release](https://github.com/lburdier/liquid-metal-morph/releases/latest). Do not unzip it.
+1. Download `liquid_metal_morph-1.1.0.zip` from the [latest release](https://github.com/lburdier/liquid-metal-morph/releases/latest). Do not unzip it.
 2. In Blender, open Edit > Preferences > Get Extensions, click the arrow at the top right and choose Install from Disk, then pick the zip. Dragging the zip into the Blender window works too.
 3. The panel is in the 3D viewport sidebar (press N), in the Liquid tab.
+
+![Install in three steps: download the zip as it is, drop it onto the Blender window, press N and open the Liquid tab](docs/img/install-en.svg)
 
 ## Quick start
 
@@ -65,6 +67,20 @@ The full walk-through, including how to rebuild a small version of the node tree
 - Letters or lines that sit closer together than the tube thickness merge into one.
 - The studio is made for a shape seen from the front. For another angle, turn the studio empty.
 - Add Studio replaces the world of the scene and switches the view transform to Standard. Both are options you can untick.
+
+## What is in the zip
+
+Before you install an add-on, you are entitled to know what it contains. The zip holds four text files and nothing else: `blender_manifest.toml`, `__init__.py`, `core.py` and `studio.py`. They are the files of the `liquid_metal_morph` folder of this repository, readable in any editor.
+
+The code does not connect to the Internet, runs no other program and writes nothing to your disk. It asks Blender for no permission. The only file it reads is a lighting image that ships with Blender.
+
+SHA-256 checksum of `liquid_metal_morph-1.1.0.zip`:
+
+```
+e752d47fc482382b3697d1c8b0c99b4e357316dd079707637a24e176fa57fc51
+```
+
+To check it, run `Get-FileHash liquid_metal_morph-1.1.0.zip` in PowerShell on Windows, or `shasum -a 256 liquid_metal_morph-1.1.0.zip` on macOS and Linux. If the result is the same, the file is exactly the one I published.
 
 ## Credits
 
