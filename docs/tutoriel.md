@@ -35,6 +35,8 @@ Le panneau se trouve dans la barre latérale de la vue 3D (touche N), onglet Liq
 3. Cliquez sur Add Studio. Le chrome ne montre que ce qu'il reflète : sans rien autour, il est noir. Le studio ajoute un fond noir pour la caméra, un décor flou réservé aux reflets, des panneaux bleus et violets sur les côtés et une bande de lumière qui balaie le métal.
 4. Passez le moteur de rendu sur Cycles, lancez la lecture avec Espace, et rendez.
 
+![Les quatre étapes : choisir la cible, Create Liquid Metal, Add Studio, rendre avec Cycles](img/usage-fr.svg)
+
 ### Les réglages du panneau
 
 Trace choisit comment la forme est remplie. Outline pose des tubes le long des courbes et sur le contour des formes plates, ce qui donne l'allure d'un néon en métal. Surface recouvre les faces d'un maillage d'une peau de métal. Auto choisit pour vous.
@@ -42,6 +44,8 @@ Trace choisit comment la forme est remplie. Outline pose des tubes le long des c
 Thickness est le rayon des tubes, exprimé par rapport à la taille de la forme. Si des lettres voisines se touchent, baissez-le.
 
 Start et Duration fixent le début et la durée, en images. Le déroulé interne est toujours le même et s'étire sur la durée choisie : les gouttes arrivent dans le premier quart, la coulée occupe le milieu, et la forme est figée aux cinq sixièmes.
+
+![Le déroulé entre Start et Start + Duration : les gouttes arrivent, le métal coule, la forme est figée](img/timeline-fr.svg)
 
 Front Angle est le côté par lequel le métal arrive, vu de face.
 
@@ -60,6 +64,8 @@ Shape Near et Shape Far sont les deux distances clés. Plus près de l'objet de 
 ### L'objet de contrôle
 
 C'est lui qui dirige tout. L'add-on l'anime de l'extérieur vers le centre de la forme, et rien ne vous empêche de remplacer cette animation par la vôtre. Le bouton Select Control le sélectionne.
+
+![L'objet de contrôle : la matière plus proche que Shape Near est en place, celle au-delà de Shape Far reste dans la goutte](img/control-fr.svg)
 
 Déplacez-le : le front de métal le suit. Faites-le tourner : les bandes des vagues tournent avec lui. Agrandissez-le : les vagues s'étirent. Faites-le repartir du centre vers l'extérieur et la forme fond à nouveau en goutte.
 
