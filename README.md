@@ -21,6 +21,8 @@ You need Blender 5.0 or newer. I developed and tested it on Blender 5.3 only; ol
 3. Click Add Studio to get lights, a black background and a camera that make chrome read. Chrome only shows what it reflects, so this step is most of the look.
 4. Switch the render engine to Cycles, press Space, and render.
 
+![The four steps: pick the target, Create Liquid Metal, Add Studio, render with Cycles](docs/img/usage-en.svg)
+
 ![The panel in the sidebar](docs/img/panel.jpg)
 
 ## Settings
@@ -35,11 +37,19 @@ You need Blender 5.0 or newer. I developed and tested it on Blender 5.3 only; ol
 | Droplets, Mist, Sparks | How many droplets build the blob, how many tiny ones drift in around them, and how many leave the blob for the shape. |
 | Seed | Another draw of the same animation. |
 
+Whatever the duration, the timing inside stays the same: the droplets arrive in the first quarter, the pour takes the middle, and the shape is settled at five sixths.
+
+![The timing between Start and Start + Duration: the droplets arrive, the metal pours, the shape is settled](docs/img/timeline-en.svg)
+
 Once the liquid exists, its modifier holds the live settings: wave height and frequency, voxel size (raise it if the viewport is slow, lower it for the final render), smoothing, and the distances that decide where the shape starts and ends around the control empty.
 
 ## The control empty
 
 One empty drives the whole morph. Far from it the matter stays in the blob, close to it every point takes its place in the shape. The add-on animates it from outside to the centre, and you can replace that animation with your own: move it, turn it or scale it and the front follows. Use Select Control in the panel to find it.
+
+![The control empty: matter closer than Shape Near is in place, matter beyond Shape Far stays in the blob](docs/img/control-en.svg)
+
+Shape Near and Shape Far are two settings of the modifier. Bring them together for a sharp front, spread them apart for a long, stretched pour.
 
 ![Other targets: a closed curve and a mesh](docs/img/examples.jpg)
 

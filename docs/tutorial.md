@@ -35,6 +35,8 @@ The panel is in the sidebar of the 3D viewport (N key), in the Liquid tab.
 3. Click Add Studio. Chrome only shows what it reflects: with nothing around it, it is black. The studio adds a black background for the camera, a blurred set kept for the reflections, blue and purple panels on the sides and a band of light that sweeps across the metal.
 4. Switch the render engine to Cycles, press Space to play, and render.
 
+![The four steps: pick the target, Create Liquid Metal, Add Studio, render with Cycles](img/usage-en.svg)
+
 ### The panel settings
 
 Trace chooses how the shape is filled. Outline lays tubes along the curves and around the outline of flat shapes, which gives the look of a metal neon. Surface covers the faces of a mesh with a skin of metal. Auto chooses for you.
@@ -42,6 +44,8 @@ Trace chooses how the shape is filled. Outline lays tubes along the curves and a
 Thickness is the radius of the tubes, relative to the size of the shape. If neighbouring letters touch, lower it.
 
 Start and Duration set the first frame and the length, in frames. The internal timing is always the same and stretches over the chosen duration: the droplets arrive in the first quarter, the pour takes the middle, and the shape is settled at five sixths.
+
+![The timing between Start and Start + Duration: the droplets arrive, the metal pours, the shape is settled](img/timeline-en.svg)
 
 Front Angle is the side the metal comes from, seen from the front.
 
@@ -60,6 +64,8 @@ Shape Near and Shape Far are the two key distances. Closer to the control object
 ### The control object
 
 It drives everything. The add-on animates it from outside towards the centre of the shape, and nothing stops you from replacing that animation with your own. The Select Control button selects it.
+
+![The control object: matter closer than Shape Near is in place, matter beyond Shape Far stays in the blob](img/control-en.svg)
 
 Move it: the metal front follows. Rotate it: the bands of the waves turn with it. Scale it up: the waves stretch. Send it back from the centre outwards and the shape melts into a blob again.
 
