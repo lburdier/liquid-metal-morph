@@ -47,7 +47,7 @@ One empty drives the whole morph. Far from it the matter stays in the blob, clos
 
 The liquid is a cloud of points, each with a radius. The node group moves and sizes those points, turns them into a signed distance field (Points to SDF Grid), then into a mesh (Grid to Mesh), smooths the surface while it is liquid and adds waves along the normals. A `set` attribute tells the material which parts have set: liquid metal is a perfect mirror, set metal gets polish patches and fine scratches.
 
-The full walk-through, including how to rebuild a small version of the node tree by hand, is in the tutorial (in French): [docs/tutoriel.md](docs/tutoriel.md).
+The full walk-through, including how to rebuild a small version of the node tree by hand, is in the tutorial: [docs/tutorial.md](docs/tutorial.md) (also in French: [docs/tutoriel.md](docs/tutoriel.md)).
 
 ## Limits
 
