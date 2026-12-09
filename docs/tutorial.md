@@ -20,11 +20,13 @@ Three building blocks are enough:
 
 ### Install
 
-You need Blender 5.0 or newer. I developed and tested it on Blender 5.3.
+You need Blender 4.3 or newer. I developed it on Blender 5.3 and tested it on Blender 4.3, 5.0, 5.2 and 5.3.
 
-Download the file `liquid_metal_morph-1.0.0.zip` from the [releases page](https://github.com/lburdier/liquid-metal-morph/releases/latest), without unzipping it. In Blender, open Edit > Preferences > Get Extensions, click the arrow in the top right corner, choose Install from Disk and select the zip. You can also drop the zip onto the Blender window.
+Download the file `liquid_metal_morph-1.1.0.zip` from the [releases page](https://github.com/lburdier/liquid-metal-morph/releases/latest), without unzipping it. In Blender, open Edit > Preferences > Get Extensions, click the arrow in the top right corner, choose Install from Disk and select the zip. You can also drop the zip onto the Blender window.
 
 The panel is in the sidebar of the 3D viewport (N key), in the Liquid tab.
+
+![Install in three steps: download the zip as it is, drop it onto the Blender window, press N and open the Liquid tab](img/install-en.svg)
 
 ![The add-on panel in the sidebar](img/panel.jpg)
 

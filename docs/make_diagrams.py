@@ -19,14 +19,20 @@ TEXT = {
         control_alt="The control empty: matter closer than Shape Near is in place, matter beyond Shape Far stays in the blob",
         empty="Control empty", legend=["in place", "on its way", "in the blob"],
         timeline_alt="The timing between Start and Start + Duration: the droplets arrive, the metal pours, the shape is settled",
-        phases=["droplets arrive", "the metal pours", "settled shape"], end="Start + Duration"),
+        phases=["droplets arrive", "the metal pours", "settled shape"], end="Start + Duration",
+        install_alt="Install in three steps: download the zip as it is, drop it onto the Blender window, press N and open the Liquid tab",
+        install=["Download the zip as it is", "Drop it onto the Blender window", "Press N, open the Liquid tab"],
+        other="or Edit > Preferences > Get Extensions > Install from Disk", window="Blender window", installed="Installed"),
     "fr": dict(
         usage_alt="Les quatre étapes : choisir la cible, Create Liquid Metal, Add Studio, rendre avec Cycles",
         steps=["Choisir la cible", "Create Liquid Metal", "Add Studio", "Rendre avec Cycles"], shape="Coeur",
         control_alt="L'objet de contrôle : la matière plus proche que Shape Near est en place, celle au-delà de Shape Far reste dans la goutte",
         empty="Objet de contrôle", legend=["en place", "en chemin", "dans la goutte"],
         timeline_alt="Le déroulé entre Start et Start + Duration : les gouttes arrivent, le métal coule, la forme est figée",
-        phases=["les gouttes arrivent", "le métal coule", "forme figée"], end="Start + Duration"),
+        phases=["les gouttes arrivent", "le métal coule", "forme figée"], end="Start + Duration",
+        install_alt="L'installation en trois étapes : télécharger le zip tel quel, le glisser dans la fenêtre de Blender, appuyer sur N et ouvrir l'onglet Liquid",
+        install=["Téléchargez le zip tel quel", "Glissez-le dans la fenêtre de Blender", "Touche N, onglet Liquid"],
+        other="ou Edit > Preferences > Get Extensions > Install from Disk", window="Fenêtre de Blender", installed="Installé"),
 }
 
 
@@ -239,10 +245,62 @@ def timeline(lang):
     return svg(960, 320, T["timeline_alt"], "\n".join(css), "\n".join(body))
 
 
+# ---------------------------------------------------------------------------------------------------- 4. the install
+def install(lang):
+    T, D = TEXT[lang], 11.0
+    css, body = [], []
+    anim = lambda name: f"animation:{name} {D:g}s linear infinite"
+    hidden = "opacity:0"
+    show = lambda name, a, b: [keyframes(name, D, [(0, hidden), (max(a - 0.01, 0), hidden), (a + 0.3, "opacity:1"), (b, "opacity:1"), (b + 0.3, hidden), (D, hidden)]),
+                               f".{name}{{{anim(name)}}}"]
+
+    # the window of Blender: a viewport with a floor line, then the sidebar with its tabs
+    body.append('<rect class="l" x="400" y="40" width="520" height="330"/><path class="f" d="M400,68H920"/>'
+                f'<text class="s" x="416" y="60">{T["window"]}</text>'
+                '<path class="f" d="M400,300L920,250M400,250L920,300M520,68L470,370M800,68L850,370"/>')
+
+    # the zip: it appears, then travels into the window and is swallowed
+    at = lambda x, y, s=1, o=1: f"opacity:{o};transform:translate({x}px,{y}px) scale({s})"
+    css += [keyframes("zp", D, [(0, at(190, 130, 1, 0)), (0.4, at(190, 130, 1, 0)), (1.0, at(190, 190)), (3.4, at(190, 190)), (5.2, at(640, 200)),
+                                (5.7, at(640, 200, 0.2, 0)), (D, at(640, 200, 0.2, 0))]),
+            f".zp{{{anim('zp')};animation-timing-function:ease-in-out}}"]
+    body.append(f'<g class="zp"><path d="M-52,-66H28L52,-42V66H-52Z" fill="{BG}" stroke="{INK}" stroke-width="2"/><path d="M28,-66V-42H52" fill="none" stroke="{INK}" stroke-width="2"/>'
+                f'<path d="M-6,-52v8m0,6v8m0,6v8m0,6v8" stroke="{INK}" stroke-width="5" stroke-dasharray="4 4"/>'
+                '<text class="t" y="34" text-anchor="middle">.zip</text>'
+                '<text class="s" y="96" text-anchor="middle">liquid_metal_morph.zip</text></g>')
+
+    # the download arrow above the zip, the other way to install, the confirmation
+    css += show("dl", 0.3, 1.6) + show("ot", 3.4, 6.3) + show("ok", 5.6, 7.2)
+    body.append(f'<path class="dl" d="M190,52V98M172,82L190,100L208,82" fill="none" stroke="{INK}" stroke-width="2"/>')
+    body.append(f'<text class="s ot" x="660" y="398" text-anchor="middle">{T["other"]}</text>')
+    body.append(f'<g class="ok"><path d="M604,196l16,16l34,-36" fill="none" stroke="{INK}" stroke-width="4"/><text class="t" x="672" y="210">{T["installed"]}</text></g>')
+
+    # the sidebar (N key) with the Liquid tab and the panel of the add-on
+    css += show("sb", 7.6, 10.6) + show("key", 7.2, 8.4)
+    css += [keyframes("tab", D, [(0, "opacity:0"), (8.3, "opacity:0"), (8.6, "opacity:1"), (10.6, "opacity:1"), (10.9, "opacity:0"), (D, "opacity:0")]), f".tab{{{anim('tab')}}}"]
+    body.append(f'<g class="key"><rect x="622" y="170" width="56" height="56" fill="{BG}" stroke="{INK}" stroke-width="2"/><text class="t" x="650" y="206" text-anchor="middle" style="font-size:24px">N</text></g>')
+    body.append(f'<g class="sb"><rect x="700" y="68" width="220" height="302" fill="{BG}"/><path class="l" d="M700,68V370M888,68V370"/>'
+                '<text class="s" transform="translate(909,112) rotate(90)" style="font-size:13px">Item</text>'
+                '<text class="s" transform="translate(909,170) rotate(90)" style="font-size:13px">Tool</text>'
+                '<text class="s" transform="translate(909,228) rotate(90)" style="font-size:13px">View</text>'
+                f'<g class="tab"><rect x="889" y="276" width="31" height="64" fill="{INK}"/><text transform="translate(909,288) rotate(90)" fill="{BG}" style="font:500 13px {FONT}">Liquid</text>'
+                '<text class="s" x="716" y="100">Liquid Metal Morph</text><rect class="l" x="716" y="118" width="156" height="30"/><text class="s" x="728" y="138" style="font-size:13px">Target</text>'
+                f'<rect x="716" y="162" width="156" height="34" fill="none" stroke="{INK}"/><text class="t" x="794" y="184" text-anchor="middle" style="font-size:14px">Create Liquid Metal</text>'
+                '<rect class="l" x="716" y="208" width="156" height="34"/><text class="s" x="794" y="230" text-anchor="middle" style="font-size:14px">Add Studio</text></g></g>')
+
+    for k, (label, a, b) in enumerate(zip(T["install"], (0.0, 3.4, 7.2), (3.4, 7.2, 10.6))):
+        css += [keyframes(f"s{k}", D, [(0, "opacity:.34"), (max(a - 0.01, 0), "opacity:.34"), (a + 0.2, "opacity:1"), (b - 0.2, "opacity:1"), (b, "opacity:.34"), (D, "opacity:.34")]),
+                f".s{k}{{{anim(f's{k}')}}}"]
+        x = (40, 330, 690)[k]
+        body.append(f'<g class="s{k}"><text class="t" x="{x}" y="446">{k + 1}</text><text class="t" x="{x + 22}" y="446">{label}</text></g>')
+    css.append("@media (prefers-reduced-motion:reduce){*{animation-play-state:paused!important;animation-delay:-9.5s!important}}")
+    return svg(960, 480, T["install_alt"], "\n".join(css), "\n".join(body))
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     for lang in TEXT:
-        for name, make in (("usage", usage), ("control", control), ("timeline", timeline)):
+        for name, make in (("usage", usage), ("control", control), ("timeline", timeline), ("install", install)):
             p = os.path.join(OUT, f"{name}-{lang}.svg")
             with open(p, "w", encoding="utf-8", newline="\n") as f:
                 f.write(make(lang))

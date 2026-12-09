@@ -1,12 +1,12 @@
-schema_version = "1.0.0"
+schema_version = "1.1.0"
 
 id = "liquid_metal_morph"
-version = "1.0.0"
+version = "1.1.0"
 name = "Liquid Metal Morph"
 tagline = "Chrome droplets pour into any shape, no simulation"
 maintainer = "Lucas Burdier"
 type = "add-on"
 website = "https://github.com/lburdier/liquid-metal-morph"
 tags = ["Geometry Nodes", "Animation", "Object"]
-blender_version_min = "5.0.0"
+blender_version_min = "4.3.0"
 license = ["SPDX:GPL-3.0-or-later"]
